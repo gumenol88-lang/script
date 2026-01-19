@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roblox Script Hub</title>
+<style>
+body{
+    background:#0b0b0b;
+    color:white;
+    font-family:Arial;
+    margin:0;
+    padding:20px;
+}
+h1{text-align:center}
+.container{max-width:600px;margin:auto}
+.card{
+    background:#1a1a1a;
+    padding:15px;
+    border-radius:10px;
+    margin-bottom:15px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+button{
+    background:#7a4cff;
+    border:none;
+    color:white;
+    padding:8px 14px;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:bold;
+}
+.locked{
+    position:fixed;
+    inset:0;
+    background:black;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    z-index:999;
+}
+</style>
+</head>
+<body>
+
+<h1>🔥 Roblox Script Hub</h1>
+
+<div class="container">
+    <div class="card"><span>AIMLOCK VIP</span><button onclick="getScript('AIMLOCK VIP SCRIPT','VIP-AIM-999')">GET SCRIPT</button></div>
+    <div class="card"><span>FPS BOOST</span><button onclick="getScript('FPS BOOST SCRIPT','FPS-BOOST-888')">GET SCRIPT</button></div>
+    <div class="card"><span>AIMLOCK</span><button onclick="getScript('AIMLOCK SCRIPT','AIM-LOCK-777')">GET SCRIPT</button></div>
+    <div class="card"><span>BIG HITBOX</span><button onclick="getScript('BIG HITBOX SCRIPT','HITBOX-666')">GET SCRIPT</button></div>
+    <div class="card"><span>DUPLIKAT FISHIT</span><button onclick="getScript('DUPLIKAT FISHIT SCRIPT','FISHIT-555')">GET SCRIPT</button></div>
+    <div class="card"><span>STEAL A BRAINROT</span><button onclick="getScript('STEAL A BRAINROT SCRIPT','BRAINROT-444')">GET SCRIPT</button></div>
+</div>
+
+<div id="lockScreen" class="locked" style="display:none">
+    <h2>❌ WEBSITE TERKUNCI</h2>
+    <p>SALAH 3x — MASUKKAN MASTER KEY</p>
+    <button onclick="unlock()">UNLOCK</button>
+</div>
+
+<script>
+const MASTER_KEY = "ZXTY160809";
+
+let tries = parseInt(localStorage.getItem("tries") || "0");
+
+if(localStorage.getItem("locked")==="true"){
+    document.getElementById("lockScreen").style.display="flex";
+}
+
+function getScript(script, realKey){
+    if(localStorage.getItem("locked")==="true") return;
+
+    let input = prompt("MASUKKAN KEY:");
+    if(input === realKey){
+        navigator.clipboard.writeText(script);
+        alert("SCRIPT BERHASIL DI COPY!");
+        localStorage.setItem("tries","0");
+    }else{
+        tries++;
+        localStorage.setItem("tries",tries);
+        alert("KEY SALAH ("+tries+"/3)");
+        if(tries >= 3){
+            localStorage.setItem("locked","true");
+            document.getElementById("lockScreen").style.display="flex";
+        }
+    }
+}
+
+function unlock(){
+    let key = prompt("MASUKKAN MASTER KEY:");
+    if(key === MASTER_KEY){
+        localStorage.removeItem("locked");
+        localStorage.removeItem("tries");
+        location.reload();
+    }else{
+        alert("MASTER KEY SALAH!");
+    }
+}
+
+window.onbeforeunload = function(){
+    if(localStorage.getItem("locked")==="true"){
+        return "ACCESS LOCKED";
+    }
+}
+</script>
+
+</body>
+</html>
